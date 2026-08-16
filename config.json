@@ -1,0 +1,100 @@
+{
+  "_comment_api_keys": "[API Keys] Enter your Binance API Key and Secret here. Ensure 'Enable Futures' permission is active.",
+  "api_key": "1111111111111111111111111111111111111",
+  "api_secret": "111111111111111111111111111111111111111111111111",
+
+  "_comment_webhook_passphrase": "[Webhook Security Passphrase] Connection passphrase between TradingView alerts and your bot. Set a complex string.",
+  "webhook_passphrase": "a_very_secret_and_long_password_123",
+  
+  "_comment_server_port": "[Required] Server Port. The bot listens for incoming Webhook signals from TradingView on this port. Must be a unique number per instance.",
+  "server_port": 5264,
+
+  "//=================================================================================": "",
+  "_comment_section_pnl": "=============== 3. Global Account PnL Management ===============",
+  "_comment_pnl_description": "Monitors net unrealized PnL across the entire Futures account. Automatically closes all positions when thresholds are hit.",
+  "global_pnl_management": {
+    "_comment_enabled": "[Switch] Set to true to enable global PnL monitoring, false to disable. Boolean (true/false).",
+    "enabled": true,
+    
+    "_comment_take_profit_threshold_usdc": "[Global Take Profit] Triggers when net unrealized PnL >= this USDC amount. Net PnL = Gross PnL - Estimated Close Fees. Number.",
+    "take_profit_threshold_usdc": 50.0,
+    
+    "_comment_stop_loss_threshold_usdc": "[Global Stop Loss] Triggers when net unrealized loss >= this USDC amount. Enter as a positive number. Number.",
+    "stop_loss_threshold_usdc": 10000.0,
+    
+    "_comment_fee_rate": "[Estimated Fee Rate] Fee rate used to calculate Net PnL. 0.0004 equals 0.04%. Adjust according to your Binance Taker fee level. Number.",
+    "fee_rate": 0.0001,
+    
+    "_comment_auto_close_on_trigger": "[Auto-Close Switch] Set to true to automatically close all positions on trigger, false to print warnings only. Boolean.",
+    "auto_close_on_trigger": true
+  },
+
+  "//=================================================================================": "",
+  "_comment_section_trade": "=============== 4. General Trade Parameters ===============",
+  "_comment_trade_description": "Base trading settings applied universally across all symbols.",
+  "trade_params": {
+    "_comment_fixed_usdc_amount": "[Fixed Order Amount] Base USDC value per order. Example: 30 USDC with ETH at $3000 opens 30/3000 = 0.01 ETH. Number.",
+    "fixed_usdc_amount": 100
+  },
+
+  "//=================================================================================": "",
+  "_comment_section_execution": "=============== 5. Core Order Execution Parameters ===============",
+  "_comment_execution_description": "Controls how orders are submitted to the exchange to minimize fee costs and slippage.",
+  "execution_params": {
+    "_comment_leverage": "[Leverage Multiplier] Notice: Set leverage manually in Binance UI/Client for each traded symbol beforehand. Number.",
+    "leverage": 20,
+    
+    "_comment_max_maker_retries": "[Maker Retry Limit] Max attempts to place Maker limit orders before falling back to Market orders to save fees. Set to 0 to use Market orders directly.",
+    "max_maker_retries": 0,
+    
+    "_comment_maker_wait_ms": "[Maker Wait Duration] Duration in milliseconds (1000ms = 1s) to wait for limit order fill before retrying or canceling. Number.",
+    "maker_wait_ms": 500,
+
+    "_comment_maker_price_offset_ticks": "[Maker Price Offset] Offset in price precision 'ticks' relative to best ask/bid to improve fill rates. Number.",
+    "maker_price_offset_ticks": 1,
+
+    "_comment_verification_retries": "[Position Verification Retries] Max check attempts to confirm position updates on the exchange after order submission. Number.",
+    "verification_retries": 6,
+    
+    "_comment_verification_interval_s": "[Verification Interval] Wait time in seconds between position verification checks. Number.",
+    "verification_interval_s": 0.5
+  },
+
+  "//=================================================================================": "",
+  "_comment_section_averaging": "=============== 6. Automated Position Averaging (DCA) ===============",
+  "_comment_averaging_description": "Monitors each position and automatically adds to the position when floating loss hits the configured threshold.",
+  "position_averaging": {
+    "_comment_enabled_avg": "[Switch] Set to true to enable automated DCA/averaging, false to disable. Boolean.",
+    "enabled": false,
+
+    "_comment_loss_threshold_percent": "[Loss Threshold %] Percentage loss from average entry price required to trigger averaging. Example: 5.0 = 5% loss. Number.",
+    "loss_threshold_percent": 5.0,
+
+    "_comment_add_position_percent": "[Averaging Ratio %] Additional margin/notional percentage relative to current position size to add. Number.",
+    "add_position_percent": 20.0,
+
+    "_comment_monitoring_interval_seconds": "[Check Interval] Interval in seconds between position health checks. Number.",
+    "monitoring_interval_seconds": 15,
+
+    "_comment_cooldown_minutes": "[Averaging Cooldown] Cooldown period in minutes per position before a second averaging order can be placed. Number.",
+    "cooldown_minutes": 5,
+
+    "_comment_averaging_floor_usdc": "[Minimum Averaging Floor] Minimum fallback USDC amount if calculated percentage amount falls below Binance exchange min order value. Number.",
+    "averaging_floor_usdc": 100.0
+  },
+
+  "//=================================================================================": "",
+  "_comment_section_amplitude_tp": "=============== 7. Amplitude Limit Take-Profit Engine ===============",
+  "_comment_amplitude_tp_description": "Monitors positions and places a reduce-only limit Take Profit order when favorable price amplitude reaches the threshold.",
+  "amplitude_take_profit": {
+    "_comment_enabled_amp_tp": "[Switch] Set to true to enable amplitude take-profit limit orders, false to disable. Boolean.",
+    "enabled": false,
+
+    "_comment_swing_trigger_percent": "[Amplitude Trigger %] Price move percentage in profit direction needed to trigger TP limit placement. Example: 10 = 10%. Number.",
+    "swing_trigger_percent": 10,
+
+    "_comment_monitoring_interval_seconds_amp": "[Check Interval] Interval in seconds between checking position amplitude. Number.",
+    "monitoring_interval_seconds": 10
+  },
+  "//=================================================================================": ""
+}
